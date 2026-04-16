@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Noted. — Simple, fast notes PWA." />
+    <title>Noted. — Todo & Notes PWA</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css" />
+    <meta name="theme-color" content="#1f1b2e" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-brand">
+        <h1>Noted.</h1>
+        <p class="tagline">Simple notes. Fast capture.</p>
+      </div>
+      <div class="header-right">
+        <time id="today" aria-live="polite"></time>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="composer">
+        <label class="visually-hidden" for="note-input">What's on your mind?</label>
+        <div class="composer-row">
+          <input id="note-input" placeholder="What's on your mind?" aria-label="Note text" />
+          <select id="category-select" aria-label="Category">
+            <option value="personal">Personal</option>
+            <option value="work">Work</option>
+            <option value="ideas">Ideas</option>
+          </select>
+          <button id="add-btn" type="button" class="btn" aria-label="Add note">Add</button>
+        </div>
+      </section>
+
+      <section class="filters">
+        <div class="tabs">
+          <button class="tab active" data-filter="all">All</button>
+          <button class="tab" data-filter="active">Active</button>
+          <button class="tab" data-filter="done">Done</button>
+        </div>
+        <div class="counters">
+          <div class="counter"><strong id="total-count">0</strong><span>TOTAL</span></div>
+          <div class="counter"><strong id="active-count">0</strong><span>ACTIVE</span></div>
+          <div class="counter"><strong id="done-count">0</strong><span>DONE</span></div>
+        </div>
+      </section>
+
+      <section class="notes-area">
+        <div id="notes-list" class="notes-list">
+          <p class="empty">No notes yet. Add something above.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="./js/app.js" defer></script>
+  </body>
+</html>
